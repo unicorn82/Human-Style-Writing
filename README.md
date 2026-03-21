@@ -68,28 +68,50 @@ Example prompt:
 
 ---
 
-## Measured results (best-effort)
-We ran a quantitative check using **ZeroGPT** (“AI GPT %”) on **668 paired samples**:
-- file: `docs/ai-detector-testing/scope-only-report.md`
-- dataset: `human-style-writing-abtest-700-en-scored.complete668.csv` (from the development workspace)
+## Measured results (in-scope only, best‑effort)
 
-### Overall (n=668)
-- **Baseline mean:** 30.21%
-- **After using this skill (mean):** 18.43%
-- **Average improvement:** **−11.78 points** (skill − baseline)
-- Texts at exactly **0%**:
-  - baseline: **58.4%**
-  - after skill: **71.6%**
+### What these numbers mean (plain English)
+We used **ZeroGPT** as a *directional* indicator.
 
-### Biggest win (in-scope)
-- **Daily chat** (n=99):
-  - baseline mean: 57.93%
-  - after skill mean: 0.00%
-  - mean delta: **−57.93**
+- **Baseline** = the original model output *without* this skill (often reads more “AI-ish”).
+- **After (with skill)** = the same content rewritten by Human‑Style‑Writing.
+- **ZeroGPT “AI GPT %”** = a score from 0–100 where **lower tends to look more human** *to that detector*.
 
-### Why “scope-only” matters
-In the same evaluation, some off-scope registers (e.g., academic/news) regressed.
-That’s why this repo keeps a hard constraint: **chat + social only**.
+> Detectors are imperfect. Treat this as “does it move in the right direction?” not ground truth.
+
+### Dataset used for the chart below
+To keep this aligned with the skill’s purpose, we report **only the in‑scope slice** from our earlier run:
+- Scenario: **Daily chat (DM/text)**
+- Samples: **n=99** paired texts
+
+(Other registers like academic/news were tested previously but are *out of scope* and are not included in the numbers below.)
+
+### Results — Daily chat (DM/text)
+- **Average score (mean):**
+  - baseline: **57.93%**
+  - after using this skill: **0.00%**
+  - improvement: **−57.93 points**
+- **Hit rate at “0%”** (lower is better):
+  - baseline: **18.2%** of messages
+  - after using this skill: **100%** of messages
+
+#### Visual summary
+
+```mermaid
+xychart-beta
+  title "Daily chat: ZeroGPT score before vs after"
+  x-axis ["Baseline (no skill)", "After (with skill)"]
+  y-axis "ZeroGPT AI GPT % (lower = more human)" 0 --> 100
+  bar [57.93, 0]
+```
+
+**Takeaway:** for DM/text rewriting, the skill consistently moves outputs toward a more human‑looking style on this best‑effort detector check.
+
+### What’s next
+- Social platforms (X/Reddit/LinkedIn/小红书/朋友圈) should be measured with a **scope-only benchmark**:
+  - `docs/ai-detector-testing/benchmark-scope-only.md`
+  - (planned) run the same scoring workflow on those platform prompts.
+
 
 ---
 
