@@ -10,6 +10,12 @@ Languages: **English / 中文 / mixed bilingual**.
 
 ---
 
+## 适用场景（中文概览）
+- **日常聊天/私信**：微信/短信/DM 口吻，短、自然、不“模板化”
+- **社媒发帖/文案**：X / Reddit / LinkedIn / IG / TikTok / 小红书 / 朋友圈（按平台不同写法）
+
+---
+
 ## What it’s good at
 ### Daily chat (DM / text)
 - quick messages that don’t sound like a template
@@ -48,6 +54,22 @@ Instead it will ask one question and redirect:
 ---
 
 ## Usage (in OpenClaw)
+
+### 中文用法（最常用）
+你给我任意一种输入都行：
+1) **你自己的草稿**（推荐）
+2) **要点/事实列表**（我来组织成“像人说的话”）
+
+同时告诉我：
+- 这是 **私信/聊天** 还是 **社媒发帖**（如果是社媒，告诉平台）
+- 关系/语气（朋友/同事/客户；随意/正式一点/更坚定/更委婉）
+- 字数/必须保留的信息
+
+例子：
+> 帮我把这段话改得像真人微信：更短、更自然，不要官话。内容别改意思：…
+
+---
+
 ### Option A — Rewrite something you already wrote
 Provide:
 - your draft
@@ -68,49 +90,62 @@ Example prompt:
 
 ---
 
-## Measured results (in-scope only, best‑effort)
+## Results (in-scope only, best‑effort)
 
-### What these numbers mean (plain English)
-We used **ZeroGPT** as a *directional* indicator.
+### Terminology (easy + honest)
+- **Before / Baseline**: the same message written “normally” (no Human‑Style‑Writing recipe).
+- **After**: rewritten by this skill using chat/social recipes + humanization passes.
+- **Detector score** (when available): a third‑party site’s guess; useful for *trend checks*, not truth.
 
-- **Baseline** = the original model output *without* this skill (often reads more “AI-ish”).
-- **After (with skill)** = the same content rewritten by Human‑Style‑Writing.
-- **ZeroGPT “AI GPT %”** = a score from 0–100 where **lower tends to look more human** *to that detector*.
+---
 
-> Detectors are imperfect. Treat this as “does it move in the right direction?” not ground truth.
-
-### Dataset used for the chart below
-To keep this aligned with the skill’s purpose, we report **only the in‑scope slice** from our earlier run:
+## English — quantitative check (Daily chat)
+We ran a best‑effort trend check using **ZeroGPT** on an in‑scope slice:
 - Scenario: **Daily chat (DM/text)**
-- Samples: **n=99** paired texts
+- Samples: **n=99** paired messages
 
-(Other registers like academic/news were tested previously but are *out of scope* and are not included in the numbers below.)
+**Average ZeroGPT score (lower tends to look more human to that detector):**
+- Before/Baseline: **57.93%**
+- After (with this skill): **0.00%**
+- Improvement: **−57.93 points**
 
-### Results — Daily chat (DM/text)
-- **Average score (mean):**
-  - baseline: **57.93%**
-  - after using this skill: **0.00%**
-  - improvement: **−57.93 points**
-- **Hit rate at “0%”** (lower is better):
-  - baseline: **18.2%** of messages
-  - after using this skill: **100%** of messages
-
-#### Visual summary
+**"0%" hit rate:**
+- Before/Baseline: **18.2%**
+- After: **100%**
 
 ```mermaid
 xychart-beta
-  title "Daily chat: ZeroGPT score before vs after"
-  x-axis ["Baseline (no skill)", "After (with skill)"]
+  title "Daily chat (EN): Before vs After"
+  x-axis ["Before (baseline)", "After (with skill)"]
   y-axis "ZeroGPT AI GPT % (lower = more human)" 0 --> 100
   bar [57.93, 0]
 ```
 
-**Takeaway:** for DM/text rewriting, the skill consistently moves outputs toward a more human‑looking style on this best‑effort detector check.
+---
 
-### What’s next
-- Social platforms (X/Reddit/LinkedIn/小红书/朋友圈) should be measured with a **scope-only benchmark**:
+## 中文 — scope-only benchmark (chat/social)
+中文这部分我们已经整理了**仅限范围内**的基准集：
+- `docs/ai-detector-testing/benchmark-zh-scope-only.md`
+
+并准备了配套 CSV（用于跑检测/对比）：
+- `docs/ai-detector-testing/human-style-writing-zh-scope.csv`
+
+### 为什么 README 里暂时没有“中文检测器分数”
+我们尝试用同一个 ZeroGPT 自动化脚本跑中文，但页面没有稳定返回可解析的“AI GPT %”结果（可能与中文支持/页面结构有关）。
+
+所以目前对中文我们先做两件事：
+1) **给出可重复的中文基准集**（只测聊天/社媒）
+2) 在后续找到对中文更稳定的检测器/解析方式后，再补充量化分数
+
+> 重点仍然是：让输出更像真人聊天/发帖，而不是追求“绕过检测器”。
+
+---
+
+## What’s next
+- Run the same trend-check workflow on **social platforms** (X/Reddit/LinkedIn/小红书/朋友圈) using:
   - `docs/ai-detector-testing/benchmark-scope-only.md`
-  - (planned) run the same scoring workflow on those platform prompts.
+- Fix/replace the Chinese scoring path (detector + parser) and publish a Chinese quantitative section.
+
 
 
 ---

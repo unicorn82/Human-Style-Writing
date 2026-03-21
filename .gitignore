@@ -14,5 +14,8 @@ node_modules/
 *.jpg
 *.jpeg
 *.webp
+
+# Data files (default ignore) — allow curated benchmark inputs
 *.csv
 *.tsv
+!docs/ai-detector-testing/human-style-writing-zh-scope.csv
